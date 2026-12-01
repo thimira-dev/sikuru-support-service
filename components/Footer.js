@@ -97,6 +97,9 @@ export default function Footer() {
                   <span className="footer-phone">{display}</span>
                 );
               })()}
+              <a className="footer-phone" href="tel:+61415611071">
+                0415611071
+              </a>
             </p>
             <p className="footer-contact-row">
               <span className="footer-contact-label">Email</span>
