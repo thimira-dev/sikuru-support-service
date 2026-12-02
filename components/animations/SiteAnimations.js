@@ -8,7 +8,7 @@ import { gsap, ScrollTrigger, useGSAP } from '../../lib/animations/gsap';
 // - [data-animate="service-strip"] (ScrollTrigger, plays once)
 // - [data-animate="everyone-belongs"] (ScrollTrigger, plays once)
 // - [data-animate="gallery"] (ScrollTrigger heading only, plays once;
-//   masonry positioning/reflow is owned by SikuruMasonry.js)
+//   photo entrance is owned by SikuruGalleryGrid.js)
 // - [data-animate="internal-hero"] (page-load, no ScrollTrigger)
 // - [data-animate="content-split"] (ScrollTrigger, plays once)
 // - [data-animate="card-grid"] (ScrollTrigger, plays once)
@@ -519,7 +519,7 @@ export default function SiteAnimations() {
       // LIFE GALLERY HEADING (ScrollTrigger, plays once)
       // Only the section heading animates here: opacity 0 -> 1,
       // y 18px -> 0, ~0.6s, power2.out, triggered at top 82%.
-      // The photos themselves are owned by SikuruMasonry.js and receive
+      // The photos themselves are owned by SikuruGalleryGrid.js and receive
       // no GSAP entrance layered on top of the masonry arrangement.
       // ---------------------------------------------------------------
       const galleryRoot = document.querySelector('[data-animate="gallery"]');

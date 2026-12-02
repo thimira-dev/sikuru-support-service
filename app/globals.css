@@ -3346,11 +3346,7 @@ a.contact-info-value:hover {
 }
 
 /* ==============================================================
-   HOME — LIFE GALLERY (Sikuru masonry photo gallery)
-   Photos are the visual focus: plain white section, no card chrome,
-   no shadows. Items are display-only figures positioned by
-   SikuruMasonry.js; positioning animation is owned there, while the
-   section heading entrance is owned by SiteAnimations.js.
+   HOME — LIFE GALLERY
    ============================================================== */
 .sikuru-life-gallery {
   background: #fff;
@@ -3368,38 +3364,67 @@ a.contact-info-value:hover {
   text-wrap: balance;
 }
 
-.sikuru-gallery {
-  position: relative;
-  width: 100%;
+.sikuru-life-gallery > .container {
+  container-type: inline-size;
 }
 
-/* No-JS / pre-measure fallback: items flow in a calm static grid until
-   the client measures the container and takes over positioning. */
-.sikuru-gallery[data-gallery-measured='false'] {
+.sikuru-gallery {
+  --gallery-gap: 16px;
+  --bedroom-width: calc((100cqw - 3 * var(--gallery-gap)) * 1.25 / 4.25);
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
+  grid-template-columns: var(--bedroom-width) repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-template-areas:
+    "bedroom exterior exterior living"
+    "bedroom kitchen laundry bathroom";
+  gap: var(--gallery-gap);
+  height: calc(var(--bedroom-width) * 4 / 3);
 }
 
 .sikuru-gallery-item {
   margin: 0;
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
   border-radius: 18px;
   background: var(--sky-1);
 }
 
-.sikuru-gallery[data-gallery-measured='true'] .sikuru-gallery-item {
-  position: absolute;
-  top: 0;
-  left: 0;
-  will-change: transform, width, height;
+.sikuru-gallery-item[data-area='bedroom'] {
+  grid-area: bedroom;
+}
+
+.sikuru-gallery-item[data-area='exterior'] {
+  grid-area: exterior;
+  --photo-position: center top;
+}
+
+.sikuru-gallery-item[data-area='living'] {
+  grid-area: living;
+  --photo-position: 50% 56%;
+}
+
+.sikuru-gallery-item[data-area='kitchen'] {
+  grid-area: kitchen;
+  --photo-position: 50% 56%;
+}
+
+.sikuru-gallery-item[data-area='laundry'] {
+  grid-area: laundry;
+  --photo-position: 45% 55%;
+}
+
+.sikuru-gallery-item[data-area='bathroom'] {
+  grid-area: bathroom;
+  --photo-position: 50% 46%;
 }
 
 .sikuru-gallery-item img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center;
+  object-position: var(--photo-position, center);
 }
 
 /* Desktop pointer hover only: barely-there zoom, clipped inside the
@@ -3424,9 +3449,25 @@ a.contact-info-value:hover {
     margin-bottom: 28px;
   }
 
-  .sikuru-gallery[data-gallery-measured='false'] {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
+  .sikuru-gallery {
+    --bedroom-width: calc((100cqw - var(--gallery-gap)) / 2);
+    --featured-row: calc((var(--bedroom-width) * 4 / 3 - var(--gallery-gap)) / 2);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: repeat(2, var(--featured-row)) auto auto;
+    grid-template-areas:
+      "bedroom exterior"
+      "bedroom living"
+      "kitchen laundry"
+      "bathroom bathroom";
+    height: auto;
+  }
+
+  .sikuru-gallery-item:is([data-area='kitchen'], [data-area='laundry']) {
+    aspect-ratio: 4 / 3;
+  }
+
+  .sikuru-gallery-item[data-area='bathroom'] {
+    aspect-ratio: 2 / 1;
   }
 }
 
@@ -3440,9 +3481,24 @@ a.contact-info-value:hover {
     font-size: clamp(24px, 6.5vw, 32px);
   }
 
-  .sikuru-gallery[data-gallery-measured='false'] {
-    grid-template-columns: 1fr;
-    gap: 12px;
+  .sikuru-gallery {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "bedroom"
+      "exterior"
+      "living"
+      "kitchen"
+      "laundry"
+      "bathroom";
+  }
+
+  .sikuru-gallery .sikuru-gallery-item {
+    aspect-ratio: 4 / 3;
+  }
+
+  .sikuru-gallery .sikuru-gallery-item[data-area='bedroom'] {
+    aspect-ratio: 3 / 4;
   }
 }
 
